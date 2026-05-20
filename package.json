@@ -1,0 +1,29 @@
+{
+  "name": "todo-mcp",
+  "version": "1.0.0",
+  "main": "src/main.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "format": "prettier --write src",
+    "dev": "bun --watch src/main.ts",
+    "mcp:inspect": "bunx @modelcontextprotocol/inspector bun src/main.ts"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/inspector": "^0.21.2",
+    "@types/bun": "latest",
+    "@types/node": "^25.9.0",
+    "prettier": "^3.8.3"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "dotenv": "^17.4.2",
+    "googleapis": "^171.4.0",
+    "inversify": "^8.1.0",
+    "reflect-metadata": "^0.2.2",
+    "zod": "^4.4.3"
+  }
+}
