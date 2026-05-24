@@ -6,6 +6,7 @@ import type { IMCPService, ITodoService } from "../contracts";
 import { ServiceIdentifiers } from "../types";
 import { config } from "../config";
 import { tools } from "../tools";
+import { prompts } from "../prompts";
 
 @injectable()
 class MCPService implements IMCPService {
@@ -30,6 +31,17 @@ class MCPService implements IMCPService {
           outputSchema: tool.outputSchema,
         },
         (args: Record<string, unknown>) => tool.handler(this.todoService, args),
+      );
+    });
+
+    prompts.forEach((prompt) => {
+      server.registerPrompt(
+        prompt.name,
+        {
+          description: prompt.description,
+          ...(prompt.arguments ? { arguments: prompt.arguments } : {}),
+        },
+        (args: Record<string, string>) => prompt.handler(this.todoService, args),
       );
     });
 
