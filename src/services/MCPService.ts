@@ -15,8 +15,6 @@ class MCPService implements IMCPService {
     private readonly todoService: ITodoService,
   ) {}
   async start(): Promise<void> {
-    console.log("MCP Service started.");
-
     const server = new McpServer({
       name: config.APP_NAME,
       version: config.APP_VERSION,

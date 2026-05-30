@@ -101,7 +101,6 @@ class GoogleAuthService implements IGoogleAuthService {
     const tokenExists = fs.existsSync(config.AUTH_TOKEN_PATH);
 
     if (tokenExists) {
-      console.info("Token found. Loading credentials.");
       const token: TokenResponse = JSON.parse(fs.readFileSync(config.AUTH_TOKEN_PATH, "utf-8"));
       this.oAuth2Client = new google.auth.OAuth2(config.GOOGLE_CLIENT_ID, config.GOOGLE_CLIENT_SECRET);
       this.oAuth2Client.setCredentials(token);
