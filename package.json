@@ -7,6 +7,7 @@
   "scripts": {
     "format": "prettier --write src",
     "dev": "bun --watch src/main.ts",
+    "dev:http": "MCP_TRANSPORT=http bun --watch src/main.ts",
     "build": "bun build src/main.ts --outdir dist --target bun",
     "mcp:inspect": "bunx @modelcontextprotocol/inspector bun src/main.ts"
   },

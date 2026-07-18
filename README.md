@@ -80,8 +80,37 @@ After you authorize, the token is saved to `~/.todos-mcp/token.json` and you won
 # Development (with file watching)
 bun run dev
 
+# Development over Streamable HTTP
+bun run dev:http
+
 # Inspect MCP tools
 bun run mcp:inspect
+```
+
+### HTTP transport
+
+The server defaults to stdio so existing Claude Code and Claude Desktop setup keeps working. To expose the MCP server over Streamable HTTP instead, set:
+
+```bash
+MCP_TRANSPORT=http bun src/main.ts
+```
+
+By default the HTTP endpoint is:
+
+```text
+http://127.0.0.1:3000/mcp
+```
+
+The health check endpoint is:
+
+```text
+http://127.0.0.1:3000/health
+```
+
+HTTP mode is stateless by default, which is the simplest fit for this server because todos are stored in local JSON or Google Sheets rather than in memory per MCP client. If your client needs persistent MCP sessions, run with:
+
+```bash
+MCP_TRANSPORT=http MCP_HTTP_MODE=stateful bun src/main.ts
 ```
 
 ## Connecting to Claude Code
@@ -99,3 +128,8 @@ claude mcp add todos bun /absolute/path/to/src/main.ts --scope user
 | `GOOGLE_CLIENT_SECRET` | — | Required when `STORAGE_MODE=google` |
 | `TOKEN_PATH` | `~/.todos-mcp/token.json` | Override OAuth token storage path |
 | `TODOS_FILE_PATH` | `~/.todos-mcp/todos.json` | Override local todos file path |
+| `MCP_TRANSPORT` | `stdio` | `stdio` or `http` |
+| `MCP_HOST` | `127.0.0.1` | HTTP server host |
+| `MCP_PORT` | `3000` | HTTP server port |
+| `MCP_PATH` | `/mcp` | HTTP MCP endpoint path |
+| `MCP_HTTP_MODE` | `stateless` | `stateless` or `stateful` |
